@@ -1,0 +1,72 @@
+[
+  [
+    "586a26b875816fb7",
+    "SELECT year FROM degrees GROUP BY year ORDER BY SUM(degrees.degrees) DESC LIMIT 1",
+    "同一年可能有多条记录，先汇总授予学位数，再取总数最高的一年。"
+  ],
+  [
+    "594f7846a27cf8de",
+    "SELECT DISTINCT a.name, a.operating_system FROM web_client_accelerator a WHERE NOT EXISTS (SELECT 1 FROM accelerator_compatible_browser c JOIN browser b ON b.id=c.browser_id WHERE c.accelerator_id=a.id AND b.name='Opera')",
+    "按加速器排除任何与 Opera 兼容的记录。兼容其他浏览器不能证明它与 Opera 不兼容。"
+  ],
+  [
+    "5f36a874df0ce42d",
+    "SELECT m.name FROM track t JOIN mediatype m ON m.mediatypeid=t.mediatypeid GROUP BY m.mediatypeid ORDER BY COUNT(*) LIMIT 1",
+    "在曲目表统计每种媒体类型的使用次数，用类型表返回名字。"
+  ],
+  [
+    "089c94c444974247",
+    "SELECT COUNT(*) FROM person p WHERE p.age > (SELECT MAX(e.age) FROM person e WHERE e.job='engineer')",
+    "把所有工程师的最大年龄作为门槛，再统计超过门槛的人。"
+  ],
+  [
+    "b21519e5accb137e",
+    "SELECT COUNT(*) FROM users u WHERE u.user_login=1",
+    "登录状态为 1 才计数，状态为 0 的用户也可能有非空字段。"
+  ],
+  [
+    "21a3c9b4de450380",
+    "SELECT m.name, m.member_id FROM member m WHERE m.age<30 OR m.membership_card='Black'",
+    "两个条件用 OR，两个属性都在会员表，按公开输出列顺序返回。"
+  ],
+  [
+    "cd5a4b149c36067c",
+    "SELECT t.train_number, t.time FROM train t WHERE t.destination='Guruvayur' AND t.origin='Chennai'",
+    "number 是列车编号，用起点和终点筛选后返回编号和时间。"
+  ],
+  [
+    "d6153d98a3bee081",
+    "SELECT u.name FROM user_profiles u ORDER BY u.followers DESC LIMIT 5",
+    "用户资料已有 followers 计数，按它降序取前五名。"
+  ],
+  [
+    "a1e00812edad6abe",
+    "SELECT c.location FROM cinema c GROUP BY c.location",
+    "电影院表每条记录已表明当地有影院，同一地点只返回一次。"
+  ],
+  [
+    "a68cce7600203868",
+    "SELECT c.balance,s.balance,a.name FROM accounts a JOIN savings s ON s.custid=a.custid JOIN checking c ON c.custid=a.custid ORDER BY (s.balance+c.balance) DESC",
+    "连接两种账户，按余额之和排序。返回顺序遵循公开样例的列。"
+  ],
+  [
+    "31fe8ebdf0d79280",
+    "SELECT COUNT(*) FROM chip_model c WHERE c.wifi='No'",
+    "题目计数对象是型号。按型号的 WiFi 属性筛选，无需连接电话记录。"
+  ],
+  [
+    "069336f0e8c52eef",
+    "SELECT COUNT(*),s.name FROM assignedto a JOIN scientists s ON s.ssn=a.scientist GROUP BY s.name",
+    "以项目分配记录计数，按科学家姓名分组，按样例先返回数量。"
+  ],
+  [
+    "855a9ae761763180",
+    "SELECT p.name FROM photos p JOIN camera_lens l ON l.id=p.camera_lens_id WHERE l.brand IN ('Sigma','Olympus')",
+    "用镜头外键关联照片，品牌满足二者之一即可，投影照片名称。"
+  ],
+  [
+    "3e422a58e233bf0a",
+    "SELECT c.course_name FROM student_course_registrations r JOIN courses c ON c.course_id=r.course_id GROUP BY c.course_id ORDER BY COUNT(*) DESC LIMIT 1",
+    "注册次数用来给课程排序，最终只返回课程名。"
+  ]
+]

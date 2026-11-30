@@ -1,0 +1,39 @@
+DASE7506 MP3 提交材料
+
+本目录的主提交文件
+
+1. MP3-source-190.zip
+   源码、配置、依赖、英文报告、复现脚本、训练记录、测试预测和完整评分。
+   将 ZIP 上传到能提供稳定、不可变 HTTPS 下载链接的位置。
+
+2. MP3-adapter-190.zip
+   对应的 LoRA 权重，ZIP 内恰好包含 adapter_config.json 和 adapter_model.safetensors。
+   将 ZIP 单独上传并取得不可变 HTTPS 下载链接。
+
+3. test-score.json
+   在课程项目页面选择这个完整评分文件。
+
+report.md 是源码包内报告的便于查看副本。
+verification.json 记录最终 CPU 复测成绩、耗时、内存和包大小。
+source 目录是源码 ZIP 的展开副本，adapter-check 是本地复测所用的权重展开副本。
+prepare.py、verify.sh、measure.py、finalize.py 用于本地整理与核验。
+
+提交步骤
+
+1. 打开课程页面
+   https://xudongwu-0.github.io/courses/dase7506/mp3/
+2. 选择本目录的 test-score.json。
+3. 输入你的学号，填写源码 ZIP 和适配器 ZIP 的 HTTPS 下载链接。
+4. 点击 Prepare score submission，再点击 Submit on GitHub。
+5. 在 GitHub 上实际创建 issue，并保存 issue 链接。完成这一步才会保存提交。
+
+根据本地课程说明，截止时间为 2026 年 11 月 30 日 23:59，北京时间。
+提交后的两个 ZIP 链接和内容应保持可访问、不可变，直到评分结束。
+同行复现期为 12 月 1 日至 7 日。
+
+复现
+
+在原始官方学生包根目录解压源码 ZIP，另建目录解压适配器 ZIP。
+按 submission/report.md 设置 MP3_BASE_MODEL 和 MP3_ADAPTER_DIR，
+运行 sh experiments/evaluate.sh test outputs/reproduced-test。
+源码包的 outputs/test.json 与 outputs/test-score.json 是配套的官方预测和评分文件。

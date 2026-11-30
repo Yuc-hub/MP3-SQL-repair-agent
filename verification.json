@@ -1,0 +1,13 @@
+{
+  "correct": 190,
+  "accuracy": 79.16666666666667,
+  "runtime": {
+    "seconds": 951.5437689229999,
+    "cpu_seconds": 3600.0740309999996,
+    "max_individual_process_rss_kib": 3148328,
+    "device": "cpu"
+  },
+  "source_zip_bytes": 193694,
+  "source_uncompressed_bytes": 2466222,
+  "adapter_zip_bytes": 37386294
+}

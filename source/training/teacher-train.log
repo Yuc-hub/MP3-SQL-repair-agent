@@ -1,0 +1,5 @@
+{'n': 6, 'source_examples': 6, 'seed': 42, 'epochs': 3, 'rank': 16, 'device': 'cuda', 'learning_rate': 5e-05, 'initial_adapter': '/mnt/f/MP3/MP3_SQL_student_package/outputs/qwen-adapter-v2/ep2', 'balance_review': False, 'dataset_sha256': None, 'parameters': 606142464, 'trainable': 10092544}
+epoch 0 mean_loss 1.8947
+ep1 step2/3 loss1.772 t5s
+epoch 1 mean_loss 1.7718
+epoch 2 mean_loss 1.6135

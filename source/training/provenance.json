@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "base_parameters": 596049920,
+  "lora_parameters": 10092544,
+  "total_parameters": 606142464,
+  "training": {
+    "initial": {
+      "tasks": 480,
+      "epochs": 3,
+      "learning_rate": 0.0002
+    },
+    "continuation": {
+      "tasks": 6,
+      "epochs": 3,
+      "learning_rate": 5e-05
+    },
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "batch_size": 8,
+    "seed": 42,
+    "max_context_tokens": 1100,
+    "optimizer": "AdamW",
+    "gradient_clip": 1.0
+  },
+  "supervision_ids": [
+    "train-594f7846a27cf8de",
+    "train-5f36a874df0ce42d",
+    "train-21a3c9b4de450380",
+    "train-d6153d98a3bee081",
+    "train-a68cce7600203868",
+    "train-3e422a58e233bf0a"
+  ],
+  "teaching_sha256": "581395909e03c00515d7616e288ecd475361694c6e5f8577829005dd885c2dd8",
+  "adapter_sha256": "f5f04a33d284d5237b2e27e148036b6554833168decd2bbe205bec0d259d6920"
+}
