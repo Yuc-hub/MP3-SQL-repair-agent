@@ -1,6 +1,6 @@
-# Repairing SQLite queries with execution feedback
+# LoRA fine-tuning and tool use for SQL repair
 
-**DASE7506 · MP3** — A SQL repair agent that checks proposed fixes against an example result and calls a LoRA-tuned Qwen3-0.6B when rules fall short. The final CPU run passed **190 of 240 public test tasks (79.17%)**.
+**DASE7506 · MP3** — When should a SQL repair agent call a language model? The agent checks the draft and cached hints, tries schema-based fixes, then asks a LoRA-tuned Qwen3-0.6B for alternatives when needed. It uses execution feedback to select a query within eight charged tool calls. The agent invoked the model on **32 of 240** public test tasks and passed **190 of 240 (79.17%)** across the full set.
 
 ## Reproduce the results
 
